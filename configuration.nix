@@ -132,6 +132,9 @@
     }];
   };
 
+  # Fingerprint reader (Goodix 27c6:6594, supported by stock libfprint).
+  services.fprintd.enable = true;
+
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;
 
