@@ -1,0 +1,46 @@
+{
+  description = "im farther than david";
+
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+
+  outputs = inputs @ {
+    self,
+    nixpkgs,
+    home-manager,
+    ...
+  }: let
+    commonModules = [
+      {
+        nixpkgs.config.allowUnfree = true;
+      }
+      home-manager.nixosModules.home-manager
+    ];
+
+    mkHome = homeFile: {
+      home-manager.useGlobalPkgs = true;
+      home-manager.useUserPackages = true;
+      home-manager.extraSpecialArgs = {inherit inputs;};
+      home-manager.sharedModules = [
+      ];
+      home-manager.users.wyatta = {...}: {
+        imports = [homeFile];
+      };
+    };
+  in {
+    nixosConfigurations.ceasar = nixpkgs.lib.nixosSystem {
+      specialArgs = {inherit inputs;};
+      modules =
+        commonModules
+        ++ [
+          ./configuration.nix
+          (mkHome ./home.nix)
+        ];
+    };
+  };
+}

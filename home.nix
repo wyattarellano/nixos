@@ -1,0 +1,63 @@
+_: {
+ home = {
+ 	username = "wyatta";
+	homeDirectory = "/home/wyatta";
+	stateVersion = "26.11";
+	};
+
+ programs.git = {
+        enable = true;
+
+        # signing = {
+        #   key = "${config.home.homeDirectory}/.ssh/id_ed25519";
+        #   signByDefault = true;
+        # };
+        #
+        settings = {
+          user = {
+            name = "wyattarellano";
+            email = "wyatt.m.arellano@gmail.com";
+          };
+
+          init.defaultBranch = "main";
+
+          core = {
+            compression = 9;
+            whitespace = "error";
+            preloadindex = true;
+          };
+
+          push = {
+            default = "current";
+            autoSetupRemote = true;
+            followTags = true;
+          };
+
+          pull = {
+            default = "current";
+            rebase = true;
+          };
+
+          rebase = {
+            autoStash = true;
+            missingCommitsCheck = "warn";
+          };
+
+          branch.sort = "-committerdate";
+          tag.sort = "-taggerdate";
+
+          status = {
+            branch = true;
+            showStash = true;
+            showUntrackedFiles = "all";
+          };
+
+          #
+          # gpg = {
+          #   format = "ssh";
+          #   "ssh".allowedSignersFile = "${config.xdg.configHome}/git/allowed_signers";
+          # };
+
+        };
+      }; 	
+}
