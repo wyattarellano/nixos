@@ -64,7 +64,6 @@ _: {
    enable = true;
    settings = {
      gui.showIcons = true;
-     git.paging.colorArg = "always";
    };
  };
 
