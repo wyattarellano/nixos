@@ -64,4 +64,8 @@ _: {
    enable = true;
    initLua = builtins.readFile ./nvim/init.lua;
  };
+
+ dconf.settings."org/gnome/desktop/interface" = {
+   clock-show-seconds = true;
+ };
 }
