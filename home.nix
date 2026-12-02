@@ -62,6 +62,6 @@ _: {
       }; 	
        programs.neovim = {
    enable = true;
-   extraLuaConfig = builtins.readFile ./nvim/init.lua;
+   initLua = builtins.readFile ./nvim/init.lua;
  };
 }
