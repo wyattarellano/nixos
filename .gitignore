@@ -1,0 +1,15 @@
+#ignore logs and temp
+*.log
+*.swp
+*.bak
+*.tmp
+*.backup
+*.original
+
+*~
+
+result*
+.envrc
+.direnv
+
+.env
