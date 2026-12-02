@@ -121,6 +121,17 @@
 
   # List services that you want to enable:
 
+  # MySQL server (for MySQL Workbench). Only listens on localhost.
+  services.mysql = {
+    enable = true;
+    package = pkgs.mysql84;
+    settings.mysqld.bind-address = "127.0.0.1";
+    ensureUsers = [{
+      name = "wyatta";
+      ensurePermissions = { "*.*" = "ALL PRIVILEGES"; };
+    }];
+  };
+
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;
 
