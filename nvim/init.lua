@@ -6,5 +6,4 @@ require("onedark").load()
 
 
 -- Jump to end of line
-vim.keymap.set({ "n", "v", "o" }, "L", "$", { desc = "End of line" })
 vim.keymap.set("i", "<C-e>", "<End>", { desc = "End of line" })
