@@ -1,5 +1,5 @@
 {
-  description = "im farther than david";
+  description = "im farther than david and cooler than nate";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
