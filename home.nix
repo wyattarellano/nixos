@@ -1,4 +1,4 @@
-_: {
+{pkgs, ...}: {
  home = {
  	username = "wyatta";
 	homeDirectory = "/home/wyatta";
@@ -69,6 +69,7 @@ _: {
 
        programs.neovim = {
    enable = true;
+   plugins = [pkgs.vimPlugins.onedark-nvim];
    initLua = builtins.readFile ./nvim/init.lua;
  };
 
