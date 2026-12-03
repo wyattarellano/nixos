@@ -73,7 +73,21 @@
    initLua = builtins.readFile ./nvim/init.lua;
  };
 
- dconf.settings."org/gnome/desktop/interface" = {
-   clock-show-seconds = true;
+ dconf.settings = {
+   "org/gnome/desktop/interface" = {
+     clock-show-seconds = true;
+   };
+
+   "org/gnome/settings-daemon/plugins/media-keys" = {
+     custom-keybindings = [
+       "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/kitty/"
+     ];
+   };
+
+   "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/kitty" = {
+     name = "Open Kitty";
+     command = "kitty";
+     binding = "<Alt>g";
+   };
  };
 }
