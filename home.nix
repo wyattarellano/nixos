@@ -1,120 +1,121 @@
-{pkgs, inputs, ...}: {
- imports = [inputs.tas.homeManagerModules.default];
+{ pkgs, inputs, ... }: {
+  imports = [ inputs.tas.homeManagerModules.default ];
 
- programs.tas = {
- 	enable = true;
- 	userId = "8666168";
- 	settings.EAB_FIREFOX = true;
- 	defaults = [
- 		"Worked on homework"
- 		"Worked on Aliens Attack"
- 	];
- };
+  programs.tas = {
+    enable = true;
+    userId = "8666168";
+    settings.EAB_FIREFOX = true;
+    defaults = [
+      "Worked on homework"
+      "Worked on Aliens Attack"
+    ];
+  };
 
- home = {
- 	username = "wyatta";
-	homeDirectory = "/home/wyatta";
-	stateVersion = "26.11";
-	};
+  home = {
+    username = "wyatta";
+    homeDirectory = "/home/wyatta";
+    stateVersion = "26.11";
+  };
 
- programs.git = {
-        enable = true;
+  programs.git = {
+    enable = true;
 
-        # signing = {
-        #   key = "${config.home.homeDirectory}/.ssh/id_ed25519";
-        #   signByDefault = true;
-        # };
-        #
-        settings = {
-          user = {
-            name = "wyattarellano";
-            email = "wyatt.m.arellano@gmail.com";
-          };
+    # signing = {
+    #   key = "${config.home.homeDirectory}/.ssh/id_ed25519";
+    #   signByDefault = true;
+    # };
+    #
+    settings = {
+      user = {
+        name = "wyattarellano";
+        email = "wyatt.m.arellano@gmail.com";
+      };
 
-          init.defaultBranch = "main";
+      init.defaultBranch = "main";
 
-          core = {
-            compression = 9;
-            whitespace = "error";
-            preloadindex = true;
-          };
+      core = {
+        compression = 9;
+        whitespace = "error";
+        preloadindex = true;
+      };
 
-          push = {
-            default = "current";
-            autoSetupRemote = true;
-            followTags = true;
-          };
+      push = {
+        default = "current";
+        autoSetupRemote = true;
+        followTags = true;
+      };
 
-          pull = {
-            default = "current";
-            rebase = true;
-          };
+      pull = {
+        default = "current";
+        rebase = true;
+      };
 
-          rebase = {
-            autoStash = true;
-            missingCommitsCheck = "warn";
-          };
+      rebase = {
+        autoStash = true;
+        missingCommitsCheck = "warn";
+      };
 
-          branch.sort = "-committerdate";
-          tag.sort = "-taggerdate";
+      branch.sort = "-committerdate";
+      tag.sort = "-taggerdate";
 
-          status = {
-            branch = true;
-            showStash = true;
-            showUntrackedFiles = "all";
-          };
+      status = {
+        branch = true;
+        showStash = true;
+        showUntrackedFiles = "all";
+      };
 
-          #
-          # gpg = {
-          #   format = "ssh";
-          #   "ssh".allowedSignersFile = "${config.xdg.configHome}/git/allowed_signers";
-          # };
+      #
+      # gpg = {
+      #   format = "ssh";
+      #   "ssh".allowedSignersFile = "${config.xdg.configHome}/git/allowed_signers";
+      # };
 
-        };
-      }; 	
- programs.lazygit = {
-   enable = true;
-   settings = {
-     gui.showIcons = true;
-   };
- };
+    };
+  };
+  programs.lazygit = {
+    enable = true;
+    settings = {
+      gui.showIcons = true;
+    };
+  };
 
-       programs.neovim = {
-   enable = true;
-   plugins = with pkgs.vimPlugins; 
-   [onedark-nvim
-   nvim-lspconfig
-   conform-nvim
-   ];
-   extraPackages = with pkgs; [
-   pyright
-   nil
-   ruff
-   nixfmt
-   racket
-   ];
-   initLua = builtins.readFile ./nvim/init.lua;
- };
+  programs.neovim = {
+    enable = true;
+    plugins = with pkgs.vimPlugins; [
+      onedark-nvim
+      nvim-lspconfig
+      conform-nvim
+    ];
+    extraPackages = with pkgs; [
+      pyright
+      nil
+      ruff
+      nixfmt
+      racket
+      wl-clipboard
+    ];
+    initLua = builtins.readFile ./nvim/init.lua;
+  };
 
- dconf.settings = {
-   "org/gnome/desktop/interface" = {
-     clock-show-seconds = true;
-   };
+  dconf.settings = {
+    "org/gnome/desktop/interface" = {
+      clock-show-seconds = true;
+    };
 
-   "org/gnome/desktop/input-sources" = {
-     xkb-options = [ "caps:swapescape" ];
-   };
+    "org/gnome/desktop/input-sources" = {
+      xkb-options = [ "caps:swapescape" ];
+    };
 
-   "org/gnome/settings-daemon/plugins/media-keys" = {
-     custom-keybindings = [
-       "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/kitty/"
-     ];
-   };
+    "org/gnome/settings-daemon/plugins/media-keys" = {
+      custom-keybindings = [
+        "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/kitty/"
+      ];
+    };
 
-   "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/kitty" = {
-     name = "Open Kitty";
-     command = "kitty";
-     binding = "<Alt>g";
-   };
- };
+    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/kitty" = {
+      name = "Open Kitty";
+      command = "kitty";
+      binding = "<Alt>g";
+    };
+  };
 }
