@@ -90,6 +90,10 @@
      clock-show-seconds = true;
    };
 
+   "org/gnome/desktop/input-sources" = {
+     xkb-options = [ "caps:swapescape" ];
+   };
+
    "org/gnome/settings-daemon/plugins/media-keys" = {
      custom-keybindings = [
        "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/kitty/"

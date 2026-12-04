@@ -56,7 +56,9 @@
   services.xserver.xkb = {
     layout = "us";
     variant = "";
+    options = "caps:swapescape";
   };
+  console.useXkbConfig = true;
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
@@ -111,6 +113,15 @@
    mysql-workbench
    wl-clipboard
  ];
+
+   programs.nh = {
+	   enable = true;
+	   flake = "/home/wyatta/Dotfiles/nixos";
+	   clean = {
+		   enable = true;
+		   extraArgs = "--keep-since 7d --keep 3";
+	   };
+   };
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
