@@ -81,7 +81,18 @@
 
        programs.neovim = {
    enable = true;
-   plugins = [pkgs.vimPlugins.onedark-nvim];
+   plugins = with pkgs.vimPlugins; 
+   [onedark-nvim
+   nvim-lspconfig
+   conform-nvim
+   ];
+   extraPackages = with pkgs; [
+   pyright
+   nil
+   ruff
+   nixfmt
+   racket
+   ];
    initLua = builtins.readFile ./nvim/init.lua;
  };
 
