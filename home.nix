@@ -72,6 +72,14 @@
 
     };
   };
+  programs.bash = {
+    enable = true;
+    shellAliases = {
+      lg = "lazygit";
+      nv = "nvim";
+    };
+  };
+
   programs.lazygit = {
     enable = true;
     settings = {
