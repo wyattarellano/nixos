@@ -7,6 +7,10 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    tas = {
+	url = "github:brysenPfingsten/tutor_appointment_filler";
+	inputs.nixpkgs.follows = "nixpkgs";
+	};
   };
 
   outputs = inputs @ {

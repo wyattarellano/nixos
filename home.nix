@@ -1,4 +1,16 @@
-{pkgs, ...}: {
+{pkgs, inputs, ...}: {
+ imports = [inputs.tas.homeManagerModules.default];
+
+ programs.tas = {
+ 	enable = true;
+ 	userId = "8666168";
+ 	settings.EAB_FIREFOX = true;
+ 	defaults = [
+ 		"Worked on homework"
+ 		"Worked on Aliens Attack"
+ 	];
+ };
+
  home = {
  	username = "wyatta";
 	homeDirectory = "/home/wyatta";
