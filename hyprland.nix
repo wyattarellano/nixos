@@ -20,9 +20,63 @@ let
   };
   font = "JetBrainsMono Nerd Font";
   launcher = "pkill rofi || rofi -show drun";
+
+  # Wallpapers: drop images into ~/Dotfiles/nixos/wallpapers (no rebuild needed).
+  # `wallpaper next|prev|restore` cycles through them and remembers the last one.
+  wallpaper = pkgs.writeShellApplication {
+    name = "wallpaper";
+    runtimeInputs = with pkgs; [
+      awww
+      libnotify
+      findutils
+      coreutils
+    ];
+    text = ''
+      dir="$HOME/Pictures/Wallpapers"
+      state="''${XDG_STATE_HOME:-$HOME/.local/state}/wallpaper"
+      mode="''${1:-next}"
+
+      mapfile -t walls < <(find -L "$dir" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' \
+        -o -iname '*.png' -o -iname '*.webp' -o -iname '*.gif' \) | sort)
+      n=''${#walls[@]}
+      if (( n == 0 )); then
+        [[ $mode == restore ]] || notify-send "Wallpaper" "No images in $dir"
+        exit 0
+      fi
+
+      current=$(cat "$state" 2>/dev/null || true)
+      idx=-1
+      for i in "''${!walls[@]}"; do
+        [[ ''${walls[$i]} == "$current" ]] && idx=$i
+      done
+
+      transition=(--transition-type center --transition-duration 1)
+      case "$mode" in
+        next) idx=$(( (idx + 1) % n )) ;;
+        prev) (( idx < 0 )) && idx=0; idx=$(( (idx - 1 + n) % n )) ;;
+        restore)
+          (( idx < 0 )) && idx=0
+          transition=(--transition-type none)
+          # wait (max 5s) for awww-daemon to come up at login
+          for _ in $(seq 50); do awww query >/dev/null 2>&1 && break; sleep 0.1; done
+          ;;
+        *) echo "usage: wallpaper [next|prev|restore]" >&2; exit 1 ;;
+      esac
+
+      awww img "''${walls[$idx]}" --resize crop "''${transition[@]}"
+      mkdir -p "$(dirname "$state")"
+      printf '%s\n' "''${walls[$idx]}" > "$state"
+    '';
+  };
 in
 {
+  # ~/Pictures/Wallpapers -> the repo folder, so new images work without a rebuild
+  home.file."Pictures/Wallpapers".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Dotfiles/nixos/wallpapers";
+
   home.packages = with pkgs; [
+    awww # wallpaper daemon (formerly swww)
+    wallpaper
     hyprshot # screenshots
     brightnessctl
     playerctl
@@ -52,6 +106,8 @@ in
       ---- Autostart ----
       hl.on("hyprland.start", function()
         hl.exec_cmd("waybar")
+        hl.exec_cmd("awww-daemon")
+        hl.exec_cmd("wallpaper restore")
         hl.exec_cmd("nm-applet --indicator")
         hl.exec_cmd("${pkgs.hyprpolkitagent}/libexec/hyprpolkitagent")
       end)
@@ -159,6 +215,9 @@ in
       -- Lock screen (same key as GNOME)
       bind("SUPER + L", exec("hyprlock"))
 
+      -- Log out (back to the GDM login screen)
+      bind("SUPER + SHIFT + E", exec("loginctl terminate-session self"))
+
       -- Tiling extras (GNOME has no equivalent)
       bind("SUPER + F", hl.dsp.window.float({ action = "toggle" }))
       bind("SUPER + J", hl.dsp.layout("togglesplit"))
@@ -167,6 +226,10 @@ in
       bind("SUPER + SHIFT + Up", hl.dsp.focus({ direction = "up" }))
       bind("SUPER + SHIFT + Down", hl.dsp.focus({ direction = "down" }))
       bind("SUPER + M", exec("makoctl restore")) -- bring back last notification
+
+      -- Wallpapers (images in ~/Dotfiles/nixos/wallpapers)
+      bind("SUPER + W", exec("wallpaper next"))
+      bind("SUPER + SHIFT + W", exec("wallpaper prev"))
 
       -- Super + drag to move, Super + right-drag to resize
       bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true })
