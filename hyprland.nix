@@ -199,10 +199,7 @@ in
       margin-right = 8;
       spacing = 6;
 
-      modules-left = [
-        "hyprland/workspaces"
-        "hyprland/window"
-      ];
+      modules-left = [ "hyprland/workspaces" ];
       modules-center = [ "clock" ];
       modules-right = [
         "pulseaudio"
@@ -214,10 +211,6 @@ in
       "hyprland/workspaces" = {
         format = "{name}";
         persistent-workspaces."*" = 5;
-      };
-      "hyprland/window" = {
-        max-length = 40;
-        separate-outputs = true;
       };
       clock = {
         interval = 1;
@@ -271,7 +264,7 @@ in
         background: transparent;
         color: #${c.fg};
       }
-      #workspaces, #window, #clock, #pulseaudio, #network, #battery, #tray {
+      #workspaces, #clock, #pulseaudio, #network, #battery, #tray {
         background: #${c.bg};
         border: 1px solid #${c.surf};
         border-radius: 999px;
@@ -289,7 +282,6 @@ in
         background: linear-gradient(90deg, #${c.blue}, #${c.purple});
       }
       #workspaces button:hover { background: #${c.surf}; color: #${c.fg}; }
-      window#waybar.empty #window { background: transparent; border-color: transparent; }
       #clock { color: #${c.blue}; font-weight: bold; }
       #pulseaudio { color: #${c.purple}; }
       #pulseaudio.muted { color: #${c.comment}; }
