@@ -93,10 +93,11 @@
   programs.neovim = {
     enable = true;
     plugins = with pkgs.vimPlugins; [
-      onedark-nvim
+      tokyonight-nvim
       nvim-lspconfig
       conform-nvim
       mini-pairs
+      mini-surround
     ];
     extraPackages = with pkgs; [
       pyright

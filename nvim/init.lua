@@ -29,11 +29,15 @@ vim.api.nvim_create_autocmd("FileType", {
 
 
 
-require("onedark").setup({ style = "dark" })
-require("onedark").load()
+-- Match the system Tokyo Night theme (hyprland.nix / kitty)
+require("tokyonight").setup({ style = "night" })
+vim.cmd.colorscheme("tokyonight-night")
 
 -- Auto-close brackets and quotes
 require("mini.pairs").setup()
+
+-- Add/delete/replace surrounding brackets and quotes (sa, sd, sr)
+require("mini.surround").setup()
 
 
 -- Jump to end of line
