@@ -150,6 +150,10 @@
     }];
   };
 
+  # Bluetooth, with the Blueman manager (tray applet autostarts in Hyprland)
+  hardware.bluetooth.enable = true;
+  services.blueman.enable = true;
+
   # Fingerprint reader (Goodix 27c6:6594, supported by stock libfprint).
   services.fprintd.enable = true;
 

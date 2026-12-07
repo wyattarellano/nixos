@@ -108,7 +108,7 @@ in
         hl.exec_cmd("waybar")
         hl.exec_cmd("awww-daemon")
         hl.exec_cmd("wallpaper restore")
-        hl.exec_cmd("nm-applet --indicator")
+        hl.exec_cmd("blueman-applet")
         hl.exec_cmd("${pkgs.hyprpolkitagent}/libexec/hyprpolkitagent")
       end)
 
@@ -143,6 +143,7 @@ in
           kb_layout = "us",
           kb_options = "caps:swapescape",
           follow_mouse = 1,
+          sensitivity = 0.25, -- -1.0 (slow) .. 1.0 (fast), default 0
           touchpad = { natural_scroll = true, tap_to_click = true },
         },
       })
@@ -168,6 +169,7 @@ in
 
       -- GNOME window controls
       bind("ALT + F4", hl.dsp.window.close())
+      bind("SUPER + Q", hl.dsp.window.close())
       local function cycle(forward)
         return function()
           hl.dispatch(hl.dsp.window.cycle_next({ next = forward }))
@@ -262,33 +264,44 @@ in
       margin-right = 8;
       spacing = 6;
 
-      modules-left = [ "hyprland/workspaces" ];
+      modules-left = [
+        "hyprland/workspaces"
+        "mpris"
+      ];
       modules-center = [ "clock" ];
       modules-right = [
-        "pulseaudio"
         "network"
+        "bluetooth"
         "battery"
         "tray"
       ];
 
       "hyprland/workspaces" = {
         format = "{name}";
-        persistent-workspaces."*" = 5;
+        active-only = true;
       };
       clock = {
         interval = 1;
         format = "{:%a %d %H:%M:%S}"; # e.g. "Mon 07  14:32:08"
         tooltip-format = "<tt>{calendar}</tt>";
       };
-      pulseaudio = {
-        format = "{icon}  {volume}%";
-        format-muted = "󰝟  muted";
-        format-icons.default = [
-          "󰕿"
-          "󰖀"
-          "󰕾"
+      mpris = {
+        player = "spotify";
+        format = "{status_icon}  {dynamic}";
+        format-paused = "{status_icon}  <i>{dynamic}</i>";
+        dynamic-order = [
+          "title"
+          "artist"
         ];
-        on-click = "pavucontrol";
+        dynamic-len = 40;
+        status-icons = {
+          playing = "󰓇";
+          paused = "󰏤";
+        };
+        tooltip-format = "{title}\n{artist} · {album}";
+        on-click = "playerctl -p spotify play-pause";
+        on-scroll-up = "playerctl -p spotify next";
+        on-scroll-down = "playerctl -p spotify previous";
       };
       network = {
         format-wifi = "󰤨  {essid}";
@@ -296,6 +309,16 @@ in
         format-disconnected = "󰤭  offline";
         tooltip-format = "{ifname}: {ipaddr}";
         on-click = "kitty nmtui";
+      };
+      bluetooth = {
+        format = "󰂯";
+        format-disabled = "󰂲";
+        format-off = "󰂲";
+        format-connected = "󰂱  {device_alias}";
+        format-connected-battery = "󰂱  {device_alias} {device_battery_percentage}%";
+        tooltip-format-connected = "{device_enumerate}";
+        tooltip-format-enumerate-connected = "{device_alias}";
+        on-click = "blueman-manager";
       };
       battery = {
         states = {
@@ -327,7 +350,7 @@ in
         background: transparent;
         color: #${c.fg};
       }
-      #workspaces, #clock, #pulseaudio, #network, #battery, #tray {
+      #workspaces, #clock, #mpris, #network, #bluetooth, #battery, #tray {
         background: #${c.bg};
         border: 1px solid #${c.surf};
         border-radius: 999px;
@@ -346,10 +369,12 @@ in
       }
       #workspaces button:hover { background: #${c.surf}; color: #${c.fg}; }
       #clock { color: #${c.blue}; font-weight: bold; }
-      #pulseaudio { color: #${c.purple}; }
-      #pulseaudio.muted { color: #${c.comment}; }
+      #mpris { color: #${c.green}; }
+      #mpris.paused { color: #${c.comment}; }
       #network { color: #${c.cyan}; }
       #network.disconnected { color: #${c.red}; }
+      #bluetooth { color: #${c.blue}; }
+      #bluetooth.disabled, #bluetooth.off { color: #${c.comment}; }
       #battery { color: #${c.green}; }
       #battery.charging { color: #${c.yellow}; }
       #battery.warning:not(.charging) { color: #${c.orange}; }
