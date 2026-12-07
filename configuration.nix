@@ -52,6 +52,12 @@
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
 
+  # Hyprland tiling WM (config in hyprland.nix). Pick it at the GDM login screen.
+  programs.hyprland.enable = true;
+  fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
+  # Run Electron apps (VS Code, Spotify) natively on Wayland
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
+
   # Configure keymap in X11
   services.xserver.xkb = {
     layout = "us";

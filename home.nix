@@ -1,5 +1,8 @@
 { pkgs, inputs, ... }: {
-  imports = [ inputs.tas.homeManagerModules.default ];
+  imports = [
+    inputs.tas.homeManagerModules.default
+    ./hyprland.nix
+  ];
 
   programs.tas = {
     enable = true;
