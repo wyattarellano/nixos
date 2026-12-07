@@ -104,6 +104,9 @@
       nixfmt
       racket
       wl-clipboard
+      typescript # TS 7 native `tsc --lsp`: JavaScript/TypeScript language server
+      vscode-langservers-extracted # HTML + CSS language servers
+      prettierd # Prettier formatter (daemon, fast on save)
     ];
     initLua = builtins.readFile ./nvim/init.lua;
   };

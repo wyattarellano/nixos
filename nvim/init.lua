@@ -37,7 +37,7 @@ require("onedark").load()
 vim.keymap.set("i", "<C-e>", "<End>", { desc = "End of line" })
 
 -- LSP Servers
-vim.lsp.enable({ "pyright", "nil_ls", "racket_langserver" })
+vim.lsp.enable({ "pyright", "nil_ls", "racket_langserver", "tsc", "html", "cssls" })
 
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(args)
@@ -62,6 +62,9 @@ require("conform").setup({
     python = { "ruff_format" },
     nix = { "nixfmt" },
     racket = { "raco_fmt" },
+    javascript = { "prettierd" },
+    html = { "prettierd" },
+    css = { "prettierd" },
   },
   formatters = {
     raco_fmt = { command = "raco", args = { "fmt" }, stdin = true },
