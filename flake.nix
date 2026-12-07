@@ -37,7 +37,7 @@
       };
     };
   in {
-    nixosConfigurations.ceasar = nixpkgs.lib.nixosSystem {
+    nixosConfigurations.caesar = nixpkgs.lib.nixosSystem {
       specialArgs = {inherit inputs;};
       modules =
         commonModules
