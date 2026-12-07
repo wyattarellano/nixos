@@ -8,43 +8,44 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     tas = {
-	url = "github:brysenPfingsten/tutor_appointment_filler";
-	inputs.nixpkgs.follows = "nixpkgs";
-	};
+      url = "github:brysenPfingsten/tutor_appointment_filler";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = inputs @ {
-    self,
-    nixpkgs,
-    home-manager,
-    ...
-  }: let
-    commonModules = [
-      {
-        nixpkgs.config.allowUnfree = true;
-      }
-      home-manager.nixosModules.home-manager
-    ];
-
-    mkHome = homeFile: {
-      home-manager.useGlobalPkgs = true;
-      home-manager.useUserPackages = true;
-      home-manager.extraSpecialArgs = {inherit inputs;};
-      home-manager.sharedModules = [
+  outputs =
+    inputs@{
+      self,
+      nixpkgs,
+      home-manager,
+      ...
+    }:
+    let
+      commonModules = [
+        {
+          nixpkgs.config.allowUnfree = true;
+        }
+        home-manager.nixosModules.home-manager
       ];
-      home-manager.users.wyatta = {...}: {
-        imports = [homeFile];
+
+      mkHome = homeFile: {
+        home-manager.useGlobalPkgs = true;
+        home-manager.useUserPackages = true;
+        home-manager.extraSpecialArgs = { inherit inputs; };
+        home-manager.sharedModules = [
+        ];
+        home-manager.users.wyatta = { ... }: {
+          imports = [ homeFile ];
+        };
       };
-    };
-  in {
-    nixosConfigurations.caesar = nixpkgs.lib.nixosSystem {
-      specialArgs = {inherit inputs;};
-      modules =
-        commonModules
-        ++ [
+    in
+    {
+      nixosConfigurations.caesar = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs; };
+        modules = commonModules ++ [
           ./configuration.nix
           (mkHome ./home.nix)
         ];
+      };
     };
-  };
 }

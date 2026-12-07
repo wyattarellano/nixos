@@ -96,6 +96,7 @@
       onedark-nvim
       nvim-lspconfig
       conform-nvim
+      mini-pairs
     ];
     extraPackages = with pkgs; [
       pyright

@@ -32,6 +32,9 @@ vim.api.nvim_create_autocmd("FileType", {
 require("onedark").setup({ style = "dark" })
 require("onedark").load()
 
+-- Auto-close brackets and quotes
+require("mini.pairs").setup()
+
 
 -- Jump to end of line
 vim.keymap.set("i", "<C-e>", "<End>", { desc = "End of line" })
