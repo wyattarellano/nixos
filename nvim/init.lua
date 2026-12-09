@@ -43,6 +43,9 @@ require("mini.surround").setup()
 -- Jump to end of line
 vim.keymap.set("i", "<C-e>", "<End>", { desc = "End of line" })
 
+-- Rename the symbol under the cursor everywhere (LSP)
+vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, { desc = "LSP rename" })
+
 -- LSP Servers
 vim.lsp.enable({ "pyright", "nil_ls", "racket_langserver", "tsc", "html", "cssls" })
 

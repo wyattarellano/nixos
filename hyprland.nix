@@ -227,6 +227,16 @@ in
       bind("SUPER + SHIFT + Up", hl.dsp.focus({ direction = "up" }))
       bind("SUPER + SHIFT + Down", hl.dsp.focus({ direction = "down" }))
       bind("SUPER + M", exec("makoctl restore")) -- bring back last notification
+      -- Focus Spotify if it's open, otherwise launch it
+      bind("SUPER + S", function()
+        for _, w in ipairs(hl.get_windows()) do
+          if w.class:lower() == "spotify" then
+            hl.dispatch(hl.dsp.focus({ window = w }))
+            return
+          end
+        end
+        hl.exec_cmd("spotify")
+      end)
 
       -- Wallpapers (images in ~/Dotfiles/nixos/wallpapers)
       bind("SUPER + W", exec("wallpaper next"))
@@ -466,6 +476,8 @@ in
     enable = true;
     settings = {
       general.hide_cursor = true;
+      # Unlock with the fingerprint reader (or type the password)
+      auth."fingerprint:enabled" = true;
       background = [
         {
           color = "rgb(${c.bg})";
@@ -492,13 +504,24 @@ in
           font_color = "rgb(${c.fg})";
           check_color = "rgb(${c.yellow})";
           fail_color = "rgb(${c.red})";
-          placeholder_text = "Password";
+          placeholder_text = "Password or fingerprint";
           fade_on_empty = false;
           position = "0, -20";
           halign = "center";
           valign = "center";
         }
       ];
+    };
+  };
+
+  # ---------------------------------------------------------------- Idle / lid lock
+  # Locks the screen before suspend (closing the lid suspends via logind).
+  services.hypridle = {
+    enable = true;
+    settings.general = {
+      lock_cmd = "pidof hyprlock || hyprlock";
+      before_sleep_cmd = "loginctl lock-session";
+      after_sleep_cmd = "hyprctl dispatch dpms on";
     };
   };
 

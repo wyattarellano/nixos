@@ -5,10 +5,10 @@
 { config, pkgs, ... }:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-    ];
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+  ];
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
@@ -46,7 +46,10 @@
   };
 
   nix.optimise.automatic = true;
-  nix.settings.experimental-features = ["nix-command" "flakes"];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   # Enable the GNOME Desktop Environment.
   services.displayManager.gdm.enable = true;
@@ -88,9 +91,12 @@
   users.users."wyatta" = {
     isNormalUser = true;
     description = "Wyatt Arellano";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
     packages = with pkgs; [
-    #  thunderbird
+      #  thunderbird
     ];
   };
 
@@ -102,32 +108,32 @@
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
-   environment.systemPackages = with pkgs; [
-  # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-   wget
-   kitty
-   claude-code
-   vscode
-   spotify
-   graphviz
-   racket
-   python315
-   gcc
-   libreoffice
-   git
-   gh
-   mysql-workbench
-   wl-clipboard
- ];
+  environment.systemPackages = with pkgs; [
+    # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+    wget
+    kitty
+    claude-code
+    vscode
+    spotify
+    graphviz
+    python315
+    gcc
+    libreoffice
+    git
+    gh
+    mysql-workbench
+    wl-clipboard
+    racket
+  ];
 
-   programs.nh = {
-	   enable = true;
-	   flake = "/home/wyatta/Dotfiles/nixos";
-	   clean = {
-		   enable = true;
-		   extraArgs = "--keep-since 7d --keep 3";
-	   };
-   };
+  programs.nh = {
+    enable = true;
+    flake = "/home/wyatta/Dotfiles/nixos";
+    clean = {
+      enable = true;
+      extraArgs = "--keep-since 7d --keep 3";
+    };
+  };
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
@@ -135,7 +141,7 @@
   # programs.gnupg.agent = {
   #   enable = true;
   #   enableSSHSupport = true;
-  # }; 
+  # };
 
   # List services that you want to enable:
 
@@ -144,10 +150,14 @@
     enable = true;
     package = pkgs.mysql84;
     settings.mysqld.bind-address = "127.0.0.1";
-    ensureUsers = [{
-      name = "wyatta";
-      ensurePermissions = { "*.*" = "ALL PRIVILEGES"; };
-    }];
+    ensureUsers = [
+      {
+        name = "wyatta";
+        ensurePermissions = {
+          "*.*" = "ALL PRIVILEGES";
+        };
+      }
+    ];
   };
 
   # Bluetooth, with the Blueman manager (tray applet autostarts in Hyprland)
@@ -156,6 +166,10 @@
 
   # Fingerprint reader (Goodix 27c6:6594, supported by stock libfprint).
   services.fprintd.enable = true;
+
+  # PAM entry for hyprlock (password unlock). Fingerprint is handled natively by
+  # hyprlock over D-Bus, so keep PAM's fprint step out of the password path.
+  security.pam.services.hyprlock.fprintAuth = false;
 
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;
