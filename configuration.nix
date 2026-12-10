@@ -57,6 +57,22 @@
 
   # Hyprland tiling WM (config in hyprland.nix). Pick it at the GDM login screen.
   programs.hyprland.enable = true;
+
+  # Noctalia desktop shell (bar, notifications, control center). Started from hyprland.nix.
+  programs.noctalia = {
+    enable = true;
+    recommendedServices.enable = true; # NetworkManager, bluetooth, UPower, power-profiles-daemon
+  };
+
+  # Luciole file manager (module from the luciole flake input). GVfs gives it trash + remote folders.
+  # Colors follow the wallpaper: Noctalia's "luciole" template writes ~/.config/luciole/colors.toml
+  # (theme.templates.builtin_ids = [ "kitty" "luciole" ] in Noctalia's settings).
+  programs.luciole.enable = true;
+  services.gvfs.enable = true;
+  nix.settings = {
+    extra-substituters = [ "https://noctalia.cachix.org" ];
+    extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
+  };
   fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
   # Run Electron apps (VS Code, Spotify) natively on Wayland
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
@@ -167,9 +183,8 @@
   # Fingerprint reader (Goodix 27c6:6594, supported by stock libfprint).
   services.fprintd.enable = true;
 
-  # PAM entry for hyprlock (password unlock). Fingerprint is handled natively by
-  # hyprlock over D-Bus, so keep PAM's fprint step out of the password path.
-  security.pam.services.hyprlock.fprintAuth = false;
+  # Noctalia's lock screen authenticates via the "login" PAM service, which
+  # includes fprintd (fingerprint) automatically since fprintd is enabled.
 
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;

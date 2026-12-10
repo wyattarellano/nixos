@@ -7,6 +7,8 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Luciole file manager (Noctalia). No nixpkgs.follows, so the noctalia.cachix.org cache hits.
+    luciole.url = "github:noctalia-dev/luciole";
     tas = {
       url = "github:brysenPfingsten/tutor_appointment_filler";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -44,6 +46,7 @@
         specialArgs = { inherit inputs; };
         modules = commonModules ++ [
           ./configuration.nix
+          inputs.luciole.nixosModules.default
           (mkHome ./home.nix)
         ];
       };
