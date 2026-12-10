@@ -142,6 +142,8 @@
     mysql-workbench
     wl-clipboard
     racket
+    zip
+    unzip
   ];
 
   programs.nh = {

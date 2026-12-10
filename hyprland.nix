@@ -242,6 +242,10 @@ in
     # Colors follow the wallpaper: Noctalia's kitty template writes this file
     # (theme.templates.builtin_ids = [ "kitty" ] in Noctalia's settings) and reloads kitty.
     extraConfig = "include themes/noctalia.conf";
+    settings = {
+      background_opacity = "0.85"; # 1.0 = opaque; Hyprland's blur shows through
+      dynamic_background_opacity = true; # adjust live: ctrl+shift+a then m / l
+    };
     # Carried over from the old hand-written ~/.config/kitty/kitty.conf
     keybindings."ctrl+shift+p" =
       ''launch --type=overlay sh -c 'printf "Power off? [y/N] "; read a; [ "$a" = y ] && systemctl poweroff' '';
