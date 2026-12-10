@@ -54,6 +54,11 @@
   # Enable the GNOME Desktop Environment.
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
+  # Luciole is the only file manager: drop GNOME's Nautilus.
+  environment.gnome.excludePackages = [
+    pkgs.nautilus
+    pkgs.sushi # Nautilus quick-look previewer
+  ];
 
   # Hyprland tiling WM (config in hyprland.nix). Pick it at the GDM login screen.
   programs.hyprland.enable = true;
@@ -68,6 +73,7 @@
   # Colors follow the wallpaper: Noctalia's "luciole" template writes ~/.config/luciole/colors.toml
   # (theme.templates.builtin_ids = [ "kitty" "luciole" ] in Noctalia's settings).
   programs.luciole.enable = true;
+  xdg.mime.defaultApplications."inode/directory" = "dev.noctalia.luciole.desktop";
   services.gvfs.enable = true;
   nix.settings = {
     extra-substituters = [ "https://noctalia.cachix.org" ];
