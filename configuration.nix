@@ -117,6 +117,8 @@
   };
 
   # Install firefox.
+  # Colors follow the wallpaper via the Pywalfox extension: Noctalia's "pywalfox" community template
+  # (theme.templates.community_ids in Noctalia's settings) plus `noctalia firefox-theme install`.
   programs.firefox.enable = true;
 
   # Allow unfree packages

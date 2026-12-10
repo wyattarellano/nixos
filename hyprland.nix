@@ -97,6 +97,11 @@ in
         },
       })
 
+      -- Border colors follow the wallpaper: Noctalia's "hyprland" template writes
+      -- ~/.config/hypr/noctalia.lua (theme.templates.builtin_ids in Noctalia's settings).
+      -- pcall keeps the Tokyo Night borders above if that file doesn't exist yet.
+      pcall(function() require("noctalia").apply_theme() end)
+
       hl.curve("snappy", { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.05 } } })
       hl.curve("smooth", { type = "bezier", points = { { 0.23, 1 }, { 0.32, 1 } } })
       hl.animation({ leaf = "windows", enabled = true, speed = 5, bezier = "snappy" })
